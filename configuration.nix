@@ -418,7 +418,7 @@
       terraform
       awscli2
       postgresql
-      mysql80
+      mysql84
       clickhouse
       bind.dnsutils
       dos2unix
@@ -446,7 +446,7 @@
       ))
       wget
       whois
-      go_1_24
+      go
       gopls
       dotnet-sdk_8
       msbuild
@@ -464,9 +464,9 @@
       clang-tools
       cmake
       terraform-ls
-      nodePackages.typescript
-      nodePackages.typescript-language-server
-      nodePackages.prettier
+      typescript
+      typescript-language-server
+      prettier
       nodejs
       gnumake
       pnpm
