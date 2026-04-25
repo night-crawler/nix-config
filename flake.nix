@@ -1,6 +1,10 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    security-tools = {
+      url = "path:./security";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     nixos-hardware.url = "github:nixos/nixos-hardware";
     home-manager = {
@@ -12,6 +16,10 @@
     zed-extensions = {
       url = "github:DuskSystems/nix-zed-extensions";
     };
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     inputs@{ self
@@ -21,7 +29,9 @@
     , led-matrix-daemon
     , led-matrix-monitoring
     , zed-extensions
+    , llm-agents
     , chaotic
+    , security-tools
     , ...
     }:
     {
@@ -32,6 +42,9 @@
           {
             nixpkgs.overlays = [
               zed-extensions.overlays.default
+              (final: prev: {
+                inherit (llm-agents.packages.${final.system}) omp;
+              })
             ];
           }
           nixos-hardware.nixosModules.framework-16-7040-amd
@@ -42,6 +55,7 @@
           }
           ./configuration.nix
           ./hosts/emperor.nix
+          security-tools.nixosModules.default
           led-matrix-daemon.nixosModules.default
           {
             services.led-matrix-daemon = {

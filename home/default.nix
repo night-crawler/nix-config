@@ -63,6 +63,7 @@ in
 
     s-tui
     orca-slicer
+    omp
   ];
 
   programs.zsh = {
