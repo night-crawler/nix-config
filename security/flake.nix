@@ -12,7 +12,11 @@
         burpsuite
         ffuf
         gobuster
-        python3Packages.dirsearch
+        # TODO: re-enable when nixpkgs fixes the build.
+        # Currently broken on Python 3.14 / setuptools >=81 because
+        # dirsearch 0.4.3's setup.py imports `pkg_resources` (removed
+        # from setuptools 81). See lib/core/installation.py upstream.
+        # python3Packages.dirsearch
         wfuzz
         nuclei
         testssl

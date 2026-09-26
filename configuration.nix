@@ -11,9 +11,7 @@
     ./hardware-configuration.nix
   ];
 
-  boot.kernelPackages = pkgs.linuxPackages_cachyos.cachyOverride {
-    mArch = "ZEN4";
-  };
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-lto-znver4;
   nix = {
     settings = {
       experimental-features = [
@@ -297,7 +295,7 @@
       keyutils.lib
       libGL
       libGLU
-      libappindicator-gtk2
+      libappindicator-gtk3
       libcaca
       libcanberra
       libcap
@@ -481,7 +479,7 @@
       tailscale
       vlc
       haruna
-      libreoffice-fresh
+      libreoffice-stable
       jetbrains-toolbox
       thunderbird
       slack
