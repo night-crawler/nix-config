@@ -11,6 +11,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    dechat-rs = {
+      url = "github:night-crawler/dechat-rs/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     led-matrix-daemon.url = "github:night-crawler/led_matrix_daemon";
     led-matrix-monitoring.url = "github:night-crawler/led_matrix_monitoring";
     zed-extensions = {
@@ -18,7 +22,7 @@
     };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # Use upstream's nixpkgs pin to satisfy the agent packages' dependencies.
     };
   };
   outputs =
@@ -55,6 +59,14 @@
           }
           ./configuration.nix
           ./hosts/emperor.nix
+          inputs.dechat-rs.nixosModules.default
+          {
+            services.dechat-rs = {
+              enable = true;
+              deviceName = "Framework Laptop 16 Keyboard Module - ANSI Keyboard";
+              timeouts = [ "0:240:50" ];
+            };
+          }
           security-tools.nixosModules.default
           led-matrix-daemon.nixosModules.default
           {

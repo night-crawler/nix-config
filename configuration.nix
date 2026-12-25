@@ -146,7 +146,7 @@
     algorithm = "zstd";
   };
 
-  services.journald.extraConfig = "Storage=volatile";
+  services.journald.settings.Journal.Storage = "volatile";
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -245,6 +245,8 @@
   };
   programs.nix-ld = {
     enable = true;
+    # Legacy GTK2 and libpng 1.2 binaries are unsupported: nixpkgs marks
+    # GTK2 broken and has removed libpng12 for security issues.
     libraries = with pkgs; [
       stdenv.cc.cc
       zlib
@@ -289,7 +291,6 @@
       gst_all_1.gst-plugins-base
       gst_all_1.gst-plugins-ugly
       gst_all_1.gstreamer
-      gtk2
       harfbuzz
       icu
       keyutils.lib
@@ -309,7 +310,6 @@
       libjpeg
       libmikmod
       libogg
-      libpng12
       libpulseaudio
       librsvg
       libsamplerate
@@ -435,6 +435,7 @@
         p: with p; [
           ipython
           numpy
+          playwright
           requests
           tqdm
           python-lsp-server
@@ -511,7 +512,7 @@
   ];
 
   environment.sessionVariables = {
-    KWIN_DRM_NO_AMS = "1"; # work around DCN bug
+    # KWIN_DRM_NO_AMS = "1"; # work around DCN bug
     # optional fine-tuning if you still see artefacts
     # KWIN_DRM_USE_MODIFIERS = "0";
   };
